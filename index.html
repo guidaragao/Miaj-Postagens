@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>MIAJ — Post + Stories — Semana Santa</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px; }
+  
+  h2.section-label { 
+    color: #C41E3A; font-family: 'Montserrat', sans-serif; font-size: 15px; 
+    letter-spacing: 5px; text-transform: uppercase; margin-top: 50px;
+    padding: 8px 20px; border: 1px solid rgba(196,30,58,0.3); border-radius: 20px;
+  }
+  p.note { color: #555; font-family: 'Open Sans', sans-serif; font-size: 13px; max-width: 600px; text-align: center; line-height: 1.5; }
+
+  .download-btn {
+    margin: 12px 0 30px;
+    padding: 14px 40px;
+    background: #C41E3A;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .download-btn:hover { background: #a01830; transform: scale(1.03); }
+  .download-btn:active { transform: scale(0.98); }
+  .download-btn.done { background: #25D366; }
+
+  /* ======================================================
+     POST FEED 1080x1350
+     ====================================================== */
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .post {
+    background: #0d1520;
+  }
+  .post .bg-photo {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('https://amigosdaordemterceira.com/wp-content/uploads/2026/03/Firefly_Gemini-Flash_Cinematic-aerial-view-of-a-Brazilian-highway-at-dusk-long-straight-road-cutting-thro-252805.png') center center / cover no-repeat;
+    opacity: 0.1;
+  }
+  .post::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(170deg, rgba(13,21,32,0.85) 0%, rgba(26,35,50,0.7) 50%, rgba(13,21,32,0.9) 100%);
+    z-index: 1;
+  }
+  .post .top-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 8px; background: #C41E3A; z-index: 3;
+  }
+  .post .content {
+    position: relative; z-index: 2;
+    padding: 80px 70px;
+    height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center;
+  }
+  .post .logo-top { height: 110px; margin-bottom: 30px; }
+  .post .tag {
+    font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px;
+    color: #C41E3A; letter-spacing: 5px; text-transform: uppercase;
+    margin-bottom: 40px; padding: 10px 28px;
+    border: 2px solid rgba(196,30,58,0.4); border-radius: 30px;
+  }
+  .post .emoji-car { font-size: 90px; margin-bottom: 30px; }
+  .post .main-text {
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 54px;
+    color: #fff; line-height: 1.15; margin-bottom: 30px; max-width: 850px;
+  }
+  .post .main-text span { color: #C41E3A; }
+  .post .sub-text {
+    font-family: 'Open Sans', sans-serif; font-size: 24px;
+    color: rgba(255,255,255,0.5); line-height: 1.5; max-width: 700px; margin-bottom: 50px;
+  }
+  .post .benefits-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 18px; width: 100%; max-width: 820px; margin-bottom: 40px;
+  }
+  .post .benefit-card {
+    background: rgba(255,255,255,0.05); border-radius: 16px;
+    padding: 28px 22px; text-align: center; border-bottom: 3px solid #C41E3A;
+  }
+  .post .benefit-card .icon { font-size: 38px; margin-bottom: 10px; }
+  .post .benefit-card .name {
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 20px; color: #fff;
+  }
+  .post .bottom-cta {
+    margin-top: auto;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px;
+    color: rgba(255,255,255,0.4);
+  }
+  .post .bottom-cta span { color: #C41E3A; }
+  .post .logo-bottom {
+    position: absolute; bottom: 50px; left: 70px; height: 100px; z-index: 3;
+  }
+  .post .site {
+    position: absolute; bottom: 65px; right: 70px;
+    font-family: 'Open Sans', sans-serif; font-size: 18px;
+    color: rgba(255,255,255,0.3); z-index: 3;
+  }
+
+  /* ======================================================
+     STORIES 1080x1920
+     ====================================================== */
+  .story {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* --- STORY 1: ENQUETE --- */
+  .st1 { background: #0f1720; }
+  .st1 .bg {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: url('https://amigosdaordemterceira.com/wp-content/uploads/2026/03/Firefly_Gemini-Flash_Cinematic-aerial-view-of-a-Brazilian-highway-at-dusk-long-straight-road-cutting-thro-252805.png') center 30% / cover no-repeat;
+    opacity: 0.15;
+  }
+  .st1 .overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(15,23,32,0.95) 0%, rgba(15,23,32,0.6) 35%, rgba(15,23,32,0.4) 50%, rgba(15,23,32,0.85) 75%, rgba(15,23,32,0.98) 100%);
+  }
+  .st1 .red-line-top { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #C41E3A; z-index: 5; }
+  .st1 .red-line-left { position: absolute; top: 0; left: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #C41E3A 0%, transparent 60%); z-index: 5; }
+  .st1 .content {
+    position: relative; z-index: 3; padding: 100px 80px; height: 100%;
+    display: flex; flex-direction: column;
+  }
+  .st1 .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 80px; }
+  .st1 .header .logo { height: 100px; }
+  .st1 .header .countdown { text-align: right; }
+  .st1 .header .countdown .num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 48px; color: #C41E3A; line-height: 1; }
+  .st1 .header .countdown .label { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; color: rgba(255,255,255,0.4); letter-spacing: 3px; text-transform: uppercase; }
+  .st1 .main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .st1 .main .kicker { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px; color: #C41E3A; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 24px; }
+  .st1 .main h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 72px; color: #fff; line-height: 1.08; margin-bottom: 20px; }
+  .st1 .main h1 em { font-style: normal; color: #C41E3A; }
+  .st1 .main .desc { font-family: 'Open Sans', sans-serif; font-size: 26px; color: rgba(255,255,255,0.45); line-height: 1.5; margin-bottom: 70px; max-width: 650px; }
+  .poll-box { width: 100%; }
+  .poll-option { display: flex; align-items: center; gap: 24px; padding: 30px 36px; margin-bottom: 18px; border-radius: 20px; }
+  .poll-option .icon-circle { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .poll-option .icon-circle svg { width: 30px; height: 30px; }
+  .poll-option .text { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 26px; }
+  .poll-option.po1 { background: #C41E3A; }
+  .poll-option.po1 .icon-circle { background: rgba(255,255,255,0.2); }
+  .poll-option.po1 .text { color: #fff; }
+  .poll-option.po2 { background: rgba(255,255,255,0.07); border: 2px solid rgba(255,255,255,0.1); }
+  .poll-option.po2 .icon-circle { background: rgba(255,255,255,0.08); }
+  .poll-option.po2 .text { color: rgba(255,255,255,0.8); }
+  .poll-option.po3 { background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.06); }
+  .poll-option.po3 .icon-circle { background: rgba(255,255,255,0.05); }
+  .poll-option.po3 .text { color: rgba(255,255,255,0.6); }
+  .st1 .footer-note { font-family: 'Open Sans', sans-serif; font-size: 18px; color: rgba(255,255,255,0.25); text-align: center; margin-top: 40px; }
+
+  /* --- STORY 2: QUIZ --- */
+  .st2 { background: linear-gradient(160deg, #d42040 0%, #a01528 40%, #8a1020 100%); }
+  .st2 .pattern { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse 900px 700px at 20% 20%, rgba(255,255,255,0.06) 0%, transparent 60%), radial-gradient(ellipse 600px 500px at 80% 80%, rgba(0,0,0,0.15) 0%, transparent 60%); }
+  .st2 .accent-corner { position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: linear-gradient(225deg, rgba(255,255,255,0.06) 0%, transparent 70%); }
+  .st2 .content { position: relative; z-index: 2; padding: 100px 80px; height: 100%; display: flex; flex-direction: column; }
+  .st2 .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+  .st2 .header .logo { height: 100px; }
+  .st2 .header .quiz-badge { padding: 10px 24px; border: 2px solid rgba(255,255,255,0.3); border-radius: 24px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: rgba(255,255,255,0.7); letter-spacing: 4px; text-transform: uppercase; }
+  .st2 .main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .st2 .main .question-icon { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 120px; color: rgba(255,255,255,0.1); line-height: 1; margin-bottom: 20px; }
+  .st2 .main h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 56px; color: #fff; line-height: 1.15; margin-bottom: 16px; max-width: 850px; }
+  .st2 .main .sub-q { font-family: 'Open Sans', sans-serif; font-size: 24px; color: rgba(255,255,255,0.55); margin-bottom: 60px; }
+  .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+  .quiz-card { padding: 40px 28px; border-radius: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 160px; }
+  .quiz-card .letter { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 2px; margin-bottom: 12px; opacity: 0.6; }
+  .quiz-card .value { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 42px; line-height: 1; }
+  .quiz-card.qa, .quiz-card.qc, .quiz-card.qd { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.15); }
+  .quiz-card.qa .letter, .quiz-card.qa .value, .quiz-card.qc .letter, .quiz-card.qc .value, .quiz-card.qd .letter, .quiz-card.qd .value { color: rgba(255,255,255,0.85); }
+  .quiz-card.qb { background: rgba(255,255,255,0.25); border: 3px solid rgba(255,255,255,0.5); box-shadow: 0 0 40px rgba(255,255,255,0.1); }
+  .quiz-card.qb .letter, .quiz-card.qb .value { color: #fff; }
+  .st2 .source { margin-top: 40px; font-family: 'Open Sans', sans-serif; font-size: 17px; color: rgba(255,255,255,0.35); text-align: center; }
+  .st2 .footer-cta { margin-top: auto; text-align: center; font-family: 'Open Sans', sans-serif; font-size: 20px; color: rgba(255,255,255,0.35); }
+
+  /* --- STORY 3: ASSISTÊNCIA 24H --- */
+  .st3 { background: #0f1720; }
+  .st3 .glow { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse 600px 500px at 50% 35%, rgba(196,30,58,0.08) 0%, transparent 60%), radial-gradient(ellipse 400px 300px at 50% 75%, rgba(196,30,58,0.05) 0%, transparent 60%); }
+  .st3 .red-line-top { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #C41E3A; z-index: 5; }
+  .st3 .content { position: relative; z-index: 2; padding: 100px 80px; height: 100%; display: flex; flex-direction: column; }
+  .st3 .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+  .st3 .header .logo { height: 100px; }
+  .st3 .header .tag-24 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 36px; color: #C41E3A; }
+  .st3 .main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .st3 .main .kicker { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px; color: #C41E3A; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 24px; }
+  .st3 .main h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 60px; color: #fff; line-height: 1.1; margin-bottom: 16px; max-width: 800px; }
+  .st3 .main h1 em { font-style: normal; color: #C41E3A; }
+  .st3 .main .desc { font-family: 'Open Sans', sans-serif; font-size: 24px; color: rgba(255,255,255,0.4); line-height: 1.5; margin-bottom: 60px; max-width: 650px; }
+  .services-list { width: 100%; }
+  .service-row { display: flex; align-items: center; gap: 24px; padding: 26px 32px; margin-bottom: 14px; border-radius: 16px; background: rgba(255,255,255,0.04); border-left: 4px solid #C41E3A; }
+  .service-row .s-icon { width: 56px; height: 56px; border-radius: 14px; background: rgba(196,30,58,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .service-row .s-icon svg { width: 28px; height: 28px; }
+  .service-row .s-text { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; color: rgba(255,255,255,0.85); }
+  .st3 .cta-box { margin-top: 50px; padding: 32px 40px; background: #C41E3A; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .st3 .cta-box svg { width: 32px; height: 32px; flex-shrink: 0; }
+  .st3 .cta-box .cta-text { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; color: #fff; }
+  .st3 .footer-site { margin-top: auto; text-align: center; font-family: 'Open Sans', sans-serif; font-size: 18px; color: rgba(255,255,255,0.2); padding-top: 30px; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- POST FEED -->
+<!-- ============================================================ -->
+<h2 class="section-label">Post Feed — 1080x1350</h2>
+
+<div class="slide post" id="post-feed">
+  <div class="bg-photo"></div>
+  <div class="top-bar"></div>
+  <div class="content">
+    <img class="logo-top" src="https://amigosdaordemterceira.com/wp-content/uploads/2026/03/5.png" alt="MIAJ">
+    <div class="tag">Semana Santa 2026</div>
+    <div class="emoji-car">🚗</div>
+    <div class="main-text">Seu carro tá <span>pronto</span> pro feriadão?</div>
+    <div class="sub-text">Faltam 11 dias pra Semana Santa. Antes de pegar a estrada, garanta que tudo está em ordem.</div>
+    <div class="benefits-grid">
+      <div class="benefit-card"><div class="icon">🚛</div><div class="name">Guincho 24h</div></div>
+      <div class="benefit-card"><div class="icon">🔑</div><div class="name">Chaveiro</div></div>
+      <div class="benefit-card"><div class="icon">🛞</div><div class="name">Troca de pneu</div></div>
+      <div class="benefit-card"><div class="icon">🚗</div><div class="name">Carro reserva</div></div>
+    </div>
+    <div class="bottom-cta">Tudo isso faz parte do <span>seguro auto</span>.</div>
+  </div>
+  <img class="logo-bottom" src="https://amigosdaordemterceira.com/wp-content/uploads/2026/03/5.png" alt="MIAJ">
+  <div class="site">miajseguros.com.br</div>
+</div>
+<button class="download-btn" onclick="baixar('post-feed','MIAJ-Post-SemanaSanta-Auto')">Baixar Post Feed</button>
+
+
+<!-- ============================================================ -->
+<!-- STORY 1 -->
+<!-- ============================================================ -->
+<h2 class="section-label">Story 1 — Enquete</h2>
+
+<div class="story st1" id="story-1">
+  <div class="bg"></div>
+  <div class="overlay"></div>
+  <div class="red-line-top"></div>
+  <div class="red-line-left"></div>
+  <div class="content">
+    <div class="header">
+      <img class="logo" src="https://amigosdaordemterceira.com/wp-content/uploads/2026/03/5.png" alt="MIAJ">
+      <div class="countdown"><div class="num">11</div><div class="label">dias</div></div>
+    </div>
+    <div class="main">
+      <div class="kicker">Semana Santa 2026</div>
+      <h1>Vai viajar no <em>feriadão?</em></h1>
+      <div class="desc">Faltam 11 dias. Conta pra gente o que você vai fazer:</div>
+      <div class="poll-box">
+        <div class="poll-option po1">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 17h2l1-3h8l1 3h2"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+          <div class="text">Vou pegar a estrada</div>
+        </div>
+        <div class="poll-option po2">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 12l4-4 3 7 8-14 5 11"/><path d="M22 12H2"/></svg></div>
+          <div class="text">Vou de avião</div>
+        </div>
+        <div class="poll-option po3">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="text">Vou ficar em casa</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-note">Cole o sticker de Enquete por cima</div>
+  </div>
+</div>
+<button class="download-btn" onclick="baixar('story-1','MIAJ-Story-Enquete')">Baixar Story 1</button>
+
+
+<!-- ============================================================ -->
+<!-- STORY 2 -->
+<!-- ============================================================ -->
+<h2 class="section-label">Story 2 — Quiz</h2>
+
+<div class="story st2" id="story-2">
+  <div class="pattern"></div>
+  <div class="accent-corner"></div>
+  <div class="content">
+    <div class="header">
+      <img class="logo" src="https://amigosdaordemterceira.com/wp-content/uploads/2026/03/5.png" alt="MIAJ">
+      <div class="quiz-badge">Quiz</div>
+    </div>
+    <div class="main">
+      <div class="question-icon">?</div>
+      <h1>Quantos acidentes aconteceram na última Semana Santa?</h1>
+      <div class="sub-q">Nas rodovias federais do Brasil, em 5 dias.</div>
+      <div class="quiz-grid">
+        <div class="quiz-card qa"><div class="letter">A</div><div class="value">327</div></div>
+        <div class="quiz-card qb"><div class="letter">B</div><div class="value">1.038</div></div>
+        <div class="quiz-card qc"><div class="letter">C</div><div class="value">589</div></div>
+        <div class="quiz-card qd"><div class="letter">D</div><div class="value">2.400</div></div>
+      </div>
+      <div class="source">Fonte: PRF, Operação Semana Santa 2025</div>
+    </div>
+    <div class="footer-cta">Cole o sticker de Quiz por cima</div>
+  </div>
+</div>
+<button class="download-btn" onclick="baixar('story-2','MIAJ-Story-Quiz')">Baixar Story 2</button>
+
+
+<!-- ============================================================ -->
+<!-- STORY 3 -->
+<!-- ============================================================ -->
+<h2 class="section-label">Story 3 — Assistência 24h</h2>
+
+<div class="story st3" id="story-3">
+  <div class="glow"></div>
+  <div class="red-line-top"></div>
+  <div class="content">
+    <div class="header">
+      <img class="logo" src="https://amigosdaordemterceira.com/wp-content/uploads/2026/03/5.png" alt="MIAJ">
+      <div class="tag-24">24h</div>
+    </div>
+    <div class="main">
+      <div class="kicker">Seguro Auto</div>
+      <h1>Seu seguro <em>não tira férias.</em></h1>
+      <div class="desc">Mesmo no feriado, a assistência funciona 7 dias por semana, 24 horas por dia.</div>
+      <div class="services-list">
+        <div class="service-row">
+          <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="2" stroke-linecap="round"><rect x="1" y="6" width="15" height="10" rx="2"/><path d="M16 10l4 2v4l-4 2"/><circle cx="6" cy="18" r="2"/><circle cx="14" cy="18" r="2"/></svg></div>
+          <div class="s-text">Guincho</div>
+        </div>
+        <div class="service-row">
+          <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="2" stroke-linecap="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+          <div class="s-text">Chaveiro</div>
+        </div>
+        <div class="service-row">
+          <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+          <div class="s-text">Socorro mecânico</div>
+        </div>
+        <div class="service-row">
+          <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2 2"/></svg></div>
+          <div class="s-text">Troca de pneu</div>
+        </div>
+        <div class="service-row">
+          <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="2" stroke-linecap="round"><path d="M5 17h2l1-3h8l1 3h2"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+          <div class="s-text">Carro reserva</div>
+        </div>
+      </div>
+      <div class="cta-box">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <div class="cta-text">Fale com a MIAJ Corretora</div>
+      </div>
+    </div>
+    <div class="footer-site">miajseguros.com.br</div>
+  </div>
+</div>
+<button class="download-btn" onclick="baixar('story-3','MIAJ-Story-Assistencia24h')">Baixar Story 3</button>
+
+
+<!-- ============================================================ -->
+<!-- DOWNLOAD SCRIPT -->
+<!-- ============================================================ -->
+<script>
+document.fonts.ready.then(() => {
+  document.querySelectorAll('.download-btn').forEach(btn => {
+    btn.style.opacity = '1';
+  });
+});
+
+function baixar(id, nome) {
+  const el = document.getElementById(id);
+  const btn = event.target;
+  btn.textContent = 'Gerando...';
+  btn.style.opacity = '0.6';
+  
+  html2canvas(el, {
+    scale: 4,
+    useCORS: true,
+    allowTaint: true,
+    backgroundColor: null,
+    logging: false
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = nome + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.textContent = 'Baixado!';
+    btn.classList.add('done');
+    setTimeout(() => {
+      btn.textContent = 'Baixar novamente';
+      btn.classList.remove('done');
+      btn.style.opacity = '1';
+    }, 2000);
+  }).catch(err => {
+    btn.textContent = 'Erro, tente novamente';
+    btn.style.opacity = '1';
+    console.error(err);
+  });
+}
+</script>
+
+</body>
+</html>
